@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+:root {
+  --an-bg: #0d1117;
+  --an-card: #161b22;
+  --an-hover: #21262d;
+  --an-input: #0d1117;
+  --an-border: #30363d;
+  --an-text: #f0f6fc;
+  --an-text-secondary: #8b949e;
+  --an-text-muted: #6e7681;
+  --an-accent: #238636;
+  --an-accent-text: #3fb950;
+  --an-toolbar: #161b22;
+  --an-nav: #161b22;
+  --an-selection: rgba(35, 134, 54, 0.35);
+}
+
+html,
+body {
+  background-color: var(--an-bg);
+  color: var(--an-text);
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.aura-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+::selection {
+  background-color: var(--an-selection);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile tap touch adjustments */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Content editable rich document styling */
+[contenteditable]:empty:before {
+  content: attr(data-placeholder);
+  color: var(--an-text-muted);
+  pointer-events: none;
+  display: block;
+}
+
+.aura-prose h1 {
+  font-size: var(--an-heading-size, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1em;
+  margin-bottom: 0.45em;
+}
+
+.aura-prose h2 {
+  font-size: calc(var(--an-heading-size, 1.75rem) * 0.8);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 0.9em;
+  margin-bottom: 0.4em;
+}
+
+.aura-prose h3 {
+  font-size: calc(var(--an-heading-size, 1.75rem) * 0.66);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.8em;
+  margin-bottom: 0.35em;
+}
+
+.aura-prose p {
+  margin-bottom: var(--an-paragraph-spacing, 0.75em);
+}
+
+.aura-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75em;
+}
+
+.aura-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75em;
+}
+
+.aura-prose li {
+  margin-bottom: 0.25em;
+}
+
+.aura-prose blockquote {
+  border: 1px solid var(--an-border);
+  background: var(--an-card);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+  color: var(--an-text-secondary);
+}
+
+.aura-prose pre {
+  font-family: var(--font-mono);
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--an-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  font-size: 0.875em;
+}
+
+.aura-prose hr {
+  border: none;
+  border-top: 1px solid var(--an-border);
+  margin: 1rem 0;
+}
+
+.aura-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9em;
+}
+
+.aura-prose th,
+.aura-prose td {
+  border: 1px solid var(--an-border);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+
+.aura-prose th {
+  background: var(--an-hover);
+  font-weight: 600;
+}
+
+/* Reduced motion accessibility compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean PDF export print layout */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

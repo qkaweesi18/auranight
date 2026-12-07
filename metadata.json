@@ -1,0 +1,6 @@
+{
+  "name": "AuraNotes - Minimalist Note Studio",
+  "description": "An ultra-snappy, highly customizable Android-first notes application with Office formatting ribbons, GitHub-style commit diff history, animated checklists, and unbounded theme configuration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

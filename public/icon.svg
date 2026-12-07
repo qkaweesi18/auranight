@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="auraBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="auraAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="auraGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#10b981" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base with rounded corners -->
+  <rect width="512" height="512" rx="128" fill="url(#auraBg)"/>
+  <rect width="504" height="504" x="4" y="4" rx="124" fill="none" stroke="#30363d" stroke-width="4"/>
+
+  <!-- Note Card Geometry -->
+  <g filter="url(#shadow)">
+    <!-- Main Slate Card -->
+    <rect x="110" y="100" width="292" height="320" rx="36" fill="#161b22" stroke="#30363d" stroke-width="6"/>
+
+    <!-- Left Spine Dots (Notebook Binder) -->
+    <circle cx="145" cy="160" r="10" fill="#30363d"/>
+    <circle cx="145" cy="220" r="10" fill="#30363d"/>
+    <circle cx="145" cy="280" r="10" fill="#30363d"/>
+    <circle cx="145" cy="340" r="10" fill="#30363d"/>
+
+    <!-- Note Header Line -->
+    <rect x="185" y="152" width="160" height="16" rx="8" fill="url(#auraGlow)"/>
+
+    <!-- Checklist Item 1 (Done with check & strike) -->
+    <rect x="185" y="212" width="22" height="22" rx="6" fill="#10b981"/>
+    <path d="M190 223 L194 227 L202 217" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="220" y="219" width="130" height="8" rx="4" fill="#6e7681"/>
+    <!-- Cancellation strike -->
+    <rect x="216" y="222" width="138" height="2.5" rx="1" fill="#f43f5e"/>
+
+    <!-- Checklist Item 2 (Active) -->
+    <rect x="185" y="272" width="22" height="22" rx="6" fill="none" stroke="#484f58" stroke-width="3"/>
+    <rect x="220" y="279" width="150" height="8" rx="4" fill="#8b949e"/>
+
+    <!-- Checklist Item 3 (Active) -->
+    <rect x="185" y="332" width="22" height="22" rx="6" fill="none" stroke="#484f58" stroke-width="3"/>
+    <rect x="220" y="339" width="110" height="8" rx="4" fill="#8b949e"/>
+
+    <!-- Corner Sparkle Badge -->
+    <circle cx="370" cy="130" r="28" fill="url(#auraAccent)"/>
+    <path d="M370 114 L373 125 L384 128 L373 131 L370 142 L367 131 L356 128 L367 125 Z" fill="#ffffff"/>
+  </g>
+</svg>
